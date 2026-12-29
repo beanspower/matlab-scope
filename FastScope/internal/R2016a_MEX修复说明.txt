@@ -1,0 +1,32 @@
+﻿R2016a MEX 编译兼容性修复（2026-12-22）
+======================================
+报告：fastscope_capture.c:189 expected '}' before 'else'；190 else without a previous if；194 unexpected '}'。
+
+原因：旧版 Simulink 的 ssSetErrorStatus 等语句式宏和未加花括号的 if/else 分支组合时可能展开成无效 C。
+修复：为 mdlOutputs 的三个错误处理分支加花括号；同时给原文件第 49、58、108–109、211 行的独立 setter 条件/循环体添加花括号，以避免同类问题。没有修改取样周期、计算、波形数据或写盘逻辑。
+
+验证：旧源码的 mdlOutputs 在裸复合语句宏下复现用户三条错误，修复后裸复合语句与 do/while 宏模型编译及运行通过；普通样本、三类错误分支、次步跳过及非有限时间用例通过；原有 C 流式缓存和写盘回归通过。实际 MATLAB R2016a 仍需目标机重新运行 MEX 和定步/变步长自检。
+
+修复直接复用前次安装的依赖，不需要卸载 MATLAB 或 Python。完整解压后双击 REPAIR_R2016a.bat。
+
+Hotfix 2：实际 R2016a 编译已通过，record_generated(mexpath) 中 filedigest 报“在文件结尾”。
+修复只涉及 fastscope_setup_release.m 中的文件校验：按已知文件长度分块读取，检查每块实际读取字节数和最终长度，不再为判断结束进行额外读取。
+另在定步长/变步长冒烟测试前显式加载 simulink 库，这是预防性留意旧版无界面安装的兼容问题，不是本次实际报错。
+再次执行 REPAIR_R2016a.bat：精确核验上次失败日志、来源文件及遗留 MEX 后，将其移到唯一备份目录，并替换符合旧版 SHA 的 setup 脚本，重新编译，继续库生成和仿真自检。不会覆盖来历不明的 MEX。
+Octave 9.4/JVM: 真实文件校验函数 8 个边界测试与独立 SHA256 完全一致，短读及文件增长的故障注入被正确拒绝。14 项 Python 安装器/修复模拟测试通过。真实 Windows MATLAB R2016a 仍需用户运行后验收。
+
+Hotfix 3：实际 R2016a 已成功编译 MEX、写入校验标记；库创建时报 S-Function 3 参数和 dialog 0 不匹配。
+仅修改 fastscope_build_library.m：先创建未绑定的 S-Function 块，再一次 set_param 同时提供三项有效默认参数（1、空字符、0）和 FastScope 函数名；掩膜创建完成后切换为 fsPorts,fsNames,fsLive，默认实时查看仍为 on。采样与 MEX 不变。
+Octave 9.4.0 执行实际生成脚本并使用严格模拟 Simulink 接口，旧脚本复现 3/0 报错；新脚本通过两种参数验证顺序模型，检查三个默认值、掩膜绑定、库浏览标志、锁定、保存、按钮及清理。此测试不生成真实 SLX，也不运行 R2016a Simulink。
+17 项安装/升级保护测试通过，实际 Hotfix2 包回归模拟旧脚本替换，现有 MEX 与 checksum 未变；7 项数据测试、2 项分析、C 记录回归通过。
+三次修复全部累计在本版中，可只保留本版 ZIP；建议确认最终安装可用后再清理旧 169MiB 安装包，已安装目录中的备份先保留。
+
+Hotfix 4：实际 R2016a 已通过 MEX 编译、文件校验、FastScope.slx 生成、定步长和变步长仿真自检；最后自动注册时报 active startup ... variable。
+原因：注册脚本内部变量 startup 遮蔽了 MATLAB 的 startup.m。仅将九处局部变量标识符改名为 startupFile，保留 which('startup') 查询、现有用户 startup 的原字节/备份和安全限制，不改变模块、采样/记录逻辑、MEX 或查看器。
+仍使用 REPAIR_R2016a.bat；保留已通过自检的本地库和 MEX，再运行安装自检和注册。
+如果需要暂时手动加载，MATLAB 命令窗口执行：
+addpath(fullfile(getenv('LOCALAPPDATA'),'FastScope','v0.1.1-r2016a','releases','R2016a','matlab'),'-begin');
+sl_refresh_customizations;
+仅当前会话有效，不修改 startup.m 或系统全局 PATH。
+
+实测验证：Octave 真实 which() 复现原版的 variable 误判，新版新建 startup、重新安装、保留现有 UTF-8 BOM/CRLF 脚本并备份、拒绝不安全的外部启动文件等测试通过。20 项 Python 安装/迁移保护均通过。真实 R2016a 的最后自动注册仍需目标机确认。

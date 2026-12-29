@@ -1,0 +1,23 @@
+﻿FastScope v0.1.1 R2016a 专用 Windows x64 离线安装器
+===================================================
+
+1. 完整解压 ZIP（推荐较短的解压目录，例如 D:\FastScopeInstaller）。
+2. 双击 INSTALL_FastScope.bat；安装器只检测 R2016a 64 位。
+   如果 MATLAB 在自定义路径且未自动识别，按提示指定 matlab.exe。
+3. 确认安装，等待自动部署 Viewer、验证并使用随包提供的 TDM-GCC 4.9.2 编译器、编译 MEX、
+   生成 FastScope.slx、执行独立模型自检并注册库。
+4. 成功后重新打开 MATLAB R2016a，在 Simulink Library Browser 搜索 FastScope，
+   将 Scope 拖入模型并连接已有电压/电流信号或 Mux，运行仿真即可。
+
+Python 3.12.10、Qt、PyQtGraph、NumPy 已随包提供，不需要系统 Python 或联网安装。
+原版 TDM-GCC 4.9.2（x86_64-w64-mingw32 目标）也随包便携部署，不需要手工安装编译器。
+MinGW 旧版工具链要求不带空格的路径；安装器会尝试短路径，不适用时会提示或使用可用的原有编译器。
+MATLAB R2016a 及 Simulink 许可仍需正常可用。
+适用系统：Windows 10 1809+ 或 Windows 11 x64（由独立 Viewer 的 Qt 决定）。
+不改系统 PATH，不需要管理员权限，不批量修改现有 SLX 项目。
+已有启动文件若需要增加库路径，会保留原始内容并备份；不能安全处理时报告原因。
+只有该版 MATLAB 实际编译和两类求解器自检成功，安装器才宣告成功。
+
+其它 MATLAB 版本暂不处理。安装器没有在真实 Windows + R2016a 上运行；
+云端只验证了静态文件、程序逻辑、C 记录内核及同版本依赖下的查看器。
+遇到错误，请保留安装器显示的日志目录。

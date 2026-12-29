@@ -1,0 +1,19 @@
+﻿H13 累计版：已成功安装 H1–H12 请退出 MATLAB 和查看器，解压后双击 UPDATE_FastScope.bat；新安装用 INSTALL_Online.bat。详见 Hotfix13_使用说明.txt。
+
+FastScope Hotfix10 国内网络在线安装版（Windows x64 / MATLAB R2016a + Simulink）
+
+新用户：将整个 ZIP 解压到短且可写的目录（例如 D:\FastScope），然后双击 INSTALL_Online.bat，等待自动完成即可。无需先装 Python、pip、GCC 或手动下载依赖。请勿在压缩包预览中双击。
+
+正常路径中途无需按回车。安装器自动选择唯一可核实的 MATLAB R2016a 64 位，不会按 PATH 顺序随意选版本；窗口只在最后停住，便于查看成功或错误。若未发现、识别不出，或找到多个 R2016a，直接报错结束，不会启动 MATLAB；要指定目标，在解压目录打开 cmd 并执行（换成实际路径）：
+    INSTALL_Online.bat -MatlabRoot "D:\MATLAB\R2016a"
+指定路径也必须通过发行版和 x64 核验。MATLAB/Simulink 须事先安装并正常授权；请先处理许可激活或用户自定义 startup 脚本的交互。如果企业策略要求授权/登录，本工具不会代为确认。修复、已有用户升级和生成的离线包中 INSTALL_FastScope.bat 保留原有行为。
+
+中途失败也可直接重跑。先按 SHA-256 验证已有缓存，仅重新下载缺失或校验不通过的文件。
+• Python 库：清华 TUNA → PyPI 官方文件源。
+• 嵌入式 Python：华为云候选源 → python.org。镜像拒绝访问或文件不一致即换源。
+• TDM-GCC 4.9.2：SourceForge 的 Netix → Pilot Fiber → PhoenixNAP → 项目默认分发地址。这是官方分发节点，并非承诺中国大陆节点。
+• 每次下载均严格核对与 Hotfix10 相同的固定 SHA-256。错误网页、截断文件和同名错误版本都不会进入安装流程。已验证缓存不会被覆盖；下载成功后才会把原错误缓存改名为 .bad-… 保留。不会运行旧版 GCC 安装程序。
+
+遇到所有节点都失败：检查 Windows 系统代理/网络或换网络，重跑同一个 BAT。不需要删除缓存。默认缓存 %LOCALAPPDATA%\FastScope\DownloadCache\R2016a。最终报错会单独列出【手动补文件】：准确文件名、包含文件名的实际绝对保存路径（含自定义缓存）、完整首选/备用下载链接和预期 SHA-256。任选能打开的地址，只补这一个，按原名保存后重跑最初的 BAT。TDM 的 .exe 不要双击运行。-CacheOnly 模式遇到缺失或错误缓存也会列出这些信息，不会联网。
+多人部署：网络通畅的一台机器可双击 BUILD_Offline.bat，成功后将 output 下完整离线 ZIP 分发给同事，其他机器无需连接任何下载源。该包不包含 MATLAB/Simulink 或其许可证。
+已经正常使用 Hotfix10：不用重装。仅改变下载策略；运行时、Simulink 库、MEX 源码、升级程序与原 Hotfix10 相同。

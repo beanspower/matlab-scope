@@ -1,0 +1,4 @@
+# Preserve all original payload hashes on Windows and Linux.
+FastScope/** -text
+*.png binary
+*.gz binary

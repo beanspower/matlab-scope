@@ -1,0 +1,8 @@
+function v=get_param(b,k)
+global U P M O;
+if strcmp(k,'BlockDiagramType'),v=M;return;end
+if ischar(b),b=str2double(b(2:end));end
+switch k
+    case 'Handle',v=b;case 'Object',v=O(b);case 'UserData',v=U{b};case 'UserDataPersistent',v=P{b};otherwise,error('mock:unknown','Unknown %s',k);
+end
+end

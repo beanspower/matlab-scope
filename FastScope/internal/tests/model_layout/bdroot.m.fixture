@@ -1,0 +1,3 @@
+function m=bdroot(b)
+global M;m=M;
+end

@@ -1,0 +1,23 @@
+# Local recordings, configuration, install/build byproducts and logs
+FastScopeRuns/
+DownloadCache/
+FastScope/output/
+FastScope/internal/output/
+fs_????????????
+*.log
+*.tmp
+*.bak
+*.asv
+*.mexw64
+*.slxc
+slprj/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+.env
+.env.*
+.DS_Store
+Thumbs.db

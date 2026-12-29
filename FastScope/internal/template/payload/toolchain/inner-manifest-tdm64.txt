@@ -1,0 +1,104 @@
+<TDMInstallManifest>
+	<System id="tdm64">
+		<Tidbit>
+			<Title>License Changes</Title>
+			<Description>How do the licenses of this software affect you?</Description>
+			<Content>
+<![CDATA[Hi! Sorry for the interruption, but you may want to take at least a few seconds
+to look into some recent license changes for the software you're about to
+install.
+
+Parts of the "winpthreads" library will be compiled into every binary file (EXE
+or DLL) you create. It's a necessary evil that is currently required in order to
+provide support for threads and concurrency in programs compiled by GCC.
+
+The license for winpthreads requires you to reproduce its text in every copy or
+substantial portion of the winpthreads library that you distribute. This means
+that even if you just want to distribute a single small executable, created with
+TDM-GCC (or any winpthreads-based GCC release), you must include a copy of that
+license.
+
+Check the license out in the file "COPYING.winpthreads.txt", which will be
+installed along with TDM-GCC. Consult with a lawyer if you have any concerns
+about how you can use this software.
+
+Does this new license hurt your usage of GCC? Let the developers know!
+
+File a feature request asking them to change the winpthreads license or get rid
+of GCC's winpthreads requirement, at:
+https://sourceforge.net/p/mingw-w64/feature-requests/new/
+
+Send an email to the MinGW-w64 mailing list, at:
+mingw-w64-public@lists.sourceforge.net
+]]>
+			</Content>
+		</Tidbit>
+		<Name>TDM/MinGW-w64 - 64/32-bit (Experimental)</Name>
+		<Description>A "multilib" MinGW-w64-based 64-bit and 32-bit compiler
+		 system. (Runs on 32- or 64-bit Windows, generates binaries for 32- or
+		 64-bit	Windows.)</Description>
+		<Category id="gcc" name="gcc">
+			<Description>The GNU Compiler Collection (Windows native)</Description>
+			<Version default="true" id="gcc-4.9.2-tdm64-1" name="TDM64 Current: 4.9.2-tdm64-1">
+				<Description>Current Release - gcc-4.9.2-tdm64-1: The most
+				 recent TDM64/MinGW-w64 release of GCC for MinGW</Description>
+				<Component base="gcc-core" name="core" id="gcc-core-4.9.2-tdm64-1" unsize="58535358">
+					<Description>Required base files and C support</Description>
+					<Archive path="gcc-4.9.2-tdm64-1-core.tar.lzma" arcsize="14793442" />
+				</Component>
+				<Component base="gcc-c++" name="c++" id="gcc-c++-4.9.2-tdm64-1" unsize="40419384">
+					<Description>C++ support</Description>
+					<Archive path="gcc-4.9.2-tdm64-1-c++.tar.lzma" arcsize="6884850" />
+				</Component>
+				<Component base="gcc-openmp" name="openmp" id="gcc-openmp-4.9.2-tdm64-1" unsize="869601">
+					<Description>OpenMP support (libgomp)</Description>
+					<Archive path="gcc-4.9.2-tdm64-1-openmp.tar.lzma" arcsize="156904" />
+				</Component>
+			</Version>
+		</Category>
+		<Component id="binutils" name="binutils">
+			<Description>GNU Binutils: required for creating executables, DLLs,
+			 or static libraries; includes other miscellaneous
+			 tools</Description>
+			<Version default="true" id="binutils-2.24.51-20140703-tdm64-1" name="Binutils: 2.24.51-20140703-tdm64-1" unsize="34972606">
+				<Description>Current Release - binutils-2.24.51-20140703-tdm64-1</Description>
+				<Archive path="binutils-2.24.51-20140703-tdm64-1.tar.lzma" arcsize="2957123" />
+			</Version>
+		</Component>
+		<Component id="mingw64-runtime" name="mingw64-runtime">
+			<Description>Headers and import libraries for Microsoft's C Runtime
+			 and Windows APIs, with minimal GNU extensions</Description>
+			<Version default="true" id="mingw64-runtime-v3-tdm64-gcc49-git20141130" name="MinGW-w64 Runtime V3 Snapshot: tdm64-gcc49-git20141130" unsize="148508115">
+				<Description>Git v3.x Snapshot - 41cf52b46006658ad17c39ee06ce0adece2ce7bf for GCC 4.9 multilib</Description>
+				<Archive path="mingw64runtime-v3-git20141130-gcc49-tdm64-1.tar.lzma" arcsize="8012395" />
+			</Version>
+		</Component>
+		<Component id="mingw32-make" name="mingw32-make">
+			<Description>GNU Make for MinGW (NOT for MSYS)</Description>
+			<Version default="true" id="mingw32-make-3.82.90-2-cvs-20120902" name="MinGW Stable: 3.82.90-2-cvs-20120902" unsize="3282021">
+				<Description>Current Release - mingw32-make-3.82.90-2-cvs-20120902</Description>
+				<Archive path="make-3.82.90-2-mingw32-cvs-20120902-bin.tar.lzma" arcsize="96850" />
+				<Archive path="make-3.82.90-2-mingw32-cvs-20120902-doc.tar.lzma" arcsize="187864" />
+				<Archive path="make-3.82.90-2-mingw32-cvs-20120902-lic.tar.lzma" arcsize="11503" />
+				<Archive path="libintl-0.18.3.2-1-mingw32-dll-8.tar.xz" arcsize="156524" />
+				<Archive path="libiconv-1.14-3-mingw32-dll.tar.lzma" arcsize="692926" />
+				<Archive path="gcc-4.9.2-tdm-1-dw2-libgcc.tar.lzma" arcsize="68135" />
+			</Version>
+		</Component>
+		<Component id="mingw64-gdb" name="gdb">
+			<Description>GNU source-level debugger</Description>
+			<Version default="true" id="gdb-7.8.1-tdm64-1" name="Stable Release: 7.8.1-tdm64-1" unsize="33831151">
+				<Description>Current Release - gdb-7.8.1-tdm64-1</Description>
+				<Archive path="gdb-7.8.1-tdm64-1.tar.lzma" arcsize="6110775" />
+			</Version>
+		</Component>
+		<InstallType default="true" id="tdmrec" name="TDM-GCC Recommended, C/C++">
+			<Select id="gcc-core-4.9.2-tdm64-1" />
+			<Select id="gcc-c++-4.9.2-tdm64-1" />
+			<Select id="binutils-2.24.51-20140703-tdm64-1" />
+			<Select id="mingw64-runtime-v3-tdm64-gcc49-git20141130" />
+			<Select id="mingw32-make-3.82.90-2-cvs-20120902" />
+			<Select id="gdb-7.8.1-tdm64-1" />
+		</InstallType>
+	</System>
+</TDMInstallManifest>

@@ -1,0 +1,40 @@
+﻿H22 累计版：已安装请双击 UPDATE_FastScope.bat；新电脑请双击 INSTALL_Online.bat。详见 Hotfix22_使用说明.txt。
+
+H20 累计版：关闭 MATLAB 和 FastScope 后解压双击 UPDATE_FastScope.bat。H19 或更早版旧 MEX 须重新编译并通过验收。首次安装用 INSTALL_Online.bat。详见 Hotfix20_使用说明.txt。
+
+FastScope R2016a x64 轻量版
+==========================
+国内网络在线版 v3：唯一可核实的 R2016a x64 自动安装，正常流程中途无需回车。先验缓存，镜像出错或文件不符即自动换源；详见《ChinaOnline_使用说明.txt》。
+R2016a Hotfix 10：波形复制、关联窗口、统计刷新和显示。见《Hotfix10_使用说明.txt》。
+
+已成功安装 Hotfix 1 至 9 的用户：关闭 MATLAB 和所有 FastScope 波形窗口，完整解压本 ZIP 后双击 UPDATE_FastScope.bat。复用已有依赖，不重新下载；保留已验证的 MEX，并重新执行库与仿真自检。H9→H10 不改现有已验证的库；H8 及以后认可的库直接复用；更早版本仅在需要补图标或保存回调时备份并更新旧库。不会批量写入用户模型。
+
+如果已在上一版安装时报过 fastscope_capture.c 的 expected } before else / else without a previous if，或在 filedigest/record_generated(mexpath) 报“在文件结尾”，或库生成时报告 S-Function 3 个参数与对话框 0 个参数不一致，或注册时提示 Active startup ... variable，请先关闭 MATLAB，完整解压本 ZIP，然后双击 REPAIR_R2016a.bat。它使用已部署的 Python、Viewer 与 TDM-GCC，不联网，不修改全局 PATH，仅更新经过 SHA-256 核对的旧版 FastScope 源文件；对曾成功编译但未写入校验标记的 MEX，在明确匹配本次失败日志时备份移开，再重新编译和自检。
+若从未安装过，则按下面普通安装步骤执行。
+
+适用于 Windows 10 1809+ / Windows 11 x64 与 MATLAB R2016a 64 位。
+无需已有 Python、7-Zip、MinGW 或管理员权限；MATLAB/Simulink 正常许可仍需提供。
+
+1. 完整解压此轻量 ZIP，保留所有目录。建议使用较短、不含空格的路径，例如 D:\FastScopeLite。
+2. 选择一个入口：
+   - INSTALL_Online.bat（联网安装）：从镜像或上游发布地址下载并核对固定版本的 SHA-256，自动安装到 R2016a。
+   - BUILD_Offline.bat（本地组包）：只下载依赖并生成完整离线 ZIP 到 output 目录，不启动 MATLAB。
+3. 本地组包生成的完整 ZIP 可以拷贝到另一台无网络电脑；解压后双击 INSTALL_FastScope.bat。
+4. 安装器提示成功后重启 MATLAB R2016a，在 Simulink Library Browser 搜索 FastScope，拖入模型连接测量信号或 Mux 向量。
+
+依赖缓存：%LOCALAPPDATA%\FastScope\DownloadCache\R2016a
+同一用户、同一依赖版本只需下载一次；有缓存时，校验后重用。
+将缓存复制到另一台机器相同目录或使用 -Cache 指定路径，也可以本地组包。
+如果必须在完全无网络的电脑上组包，可执行 BUILD_Offline.bat -CacheOnly。
+高级选项：BUILD_Offline.bat -Cache "D:\FastScopeCache" -OutputDirectory "D:\FastScopeOutput" -CacheOnly
+如需指定临时组包目录，可使用 -WorkDirectory（建议无空格、纯英文路径）。
+下载失败可重试，不会把不完整或 SHA-256 不匹配的文件当成有效依赖。
+如上游站点无法访问，请见“依赖下载清单.txt”，可用浏览器下载缺失文件到缓存，再执行。
+首次下载六个上游文件共约 135 MiB；本方案只是不再从聊天下载庞大 ZIP。
+
+工程源码位于 template\payload\matlab 与 template\payload\viewer\fastscope。
+依赖版本：Python 3.12.10 x64、NumPy 2.2.6、PyQtGraph 0.13.7、
+PySide6-Essentials/shiboken6 6.9.3、TDM-GCC 4.9.2 x64 目标。
+不修改系统 PATH，不改变默认 MATLAB 编译器，不批量修改现有模型。
+
+注意：真实 Windows R2016a 上编译和仿真自检是最终验收；当前开发没有连接你的电脑。

@@ -1,0 +1,4 @@
+function set_param(h,k,u,k2,p)
+global U P N;
+assert(strcmp(k,'UserData')&&strcmp(k2,'UserDataPersistent')&&strcmp(p,'on'));U{h}=u;P{h}=p;N=N+1;
+end

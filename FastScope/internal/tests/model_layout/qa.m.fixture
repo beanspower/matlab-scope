@@ -1,0 +1,36 @@
+function qa
+global U P N M O;U={[],struct('other',17),99,struct('unrelated',19)};P={'off','on','off','off'};O=[1 2 3 4];N=0;M='model';
+% H9 viewer group + style payload; unknown additions must survive the MATLAB bridge.
+a=['{"format":"FastScopeLayout1","mode":2,"span":0.01,"follow":false,' ...
+   '"records":[{"Vds":[true,"桥臂","开关电压"],"iL":[true,"桥臂","负载电流"],"PWM":[false,"驱动","门极"]}],' ...
+   '"styles":[{"Vds":{"color":"#255599","width":3,"pen":"虚线","mode":"linear","marker":"圆点"},' ...
+   '"PWM":{"color":"#ee4411","width":2,"pen":"实线","mode":"zoh","marker":"无"}}],' ...
+   '"xcursor":true,"ycursor":false,"stat_cols":["mean","rms"],"unknown_future":{"nested":[1,null,"将来"]}}'];
+b=strrep(a,'"mode":2','"mode":1');
+dirs={'a1','a2','b1','c1','d1','library','smoke','fresh','samehandle'};for i=1:numel(dirs),mkdir(dirs{i});end
+fastscope_layout('init','B1','a1');assert(exist('a1/layout.enabled','file')==2 && ~exist('a1/layout.initial.json','file'));
+fastscope_layout('init','B2','b1');fastscope_layout('save','B2');assert(N==0);
+write('a1/layout.current.json',a);fastscope_layout('save','B1');assert(N==1&&strcmp(U{1}.FastScopeLayout,a)&&strcmp(P{1},'on'));
+fastscope_layout('save','B1');assert(N==1);
+% Preserve last unsaved GUI changes when starting another run of the same block.
+write('a1/layout.current.json',b);fastscope_layout('init','B1','a2');assert(isequal(read('a2/layout.initial.json'),b));
+write('a1/layout.current.json',a);fastscope_layout('save','B1');assert(strcmp(U{1}.FastScopeLayout,b)&&N==2);
+write('b1/layout.current.json',a);fastscope_layout('save','B2');assert(strcmp(U{2}.FastScopeLayout,a)&&U{2}.other==17&&N==3);
+% Malformed/oversize/current partial files do not replace good state.
+for invalid={'{broken','{"format":"FastScopeLayout1","x":}',repmat('x',1,1048577),'{"format":"Nope"}'}
+ write('a2/layout.current.json',invalid{1});fastscope_layout('save','B1');assert(strcmp(U{1}.FastScopeLayout,b)&&N==3);
+end
+fastscope_layout('init','B3','c1');fastscope_layout('init','B4','d1');assert(~exist('c1/layout.enabled','file')&&~exist('d1/layout.enabled','file'));
+M='library';fastscope_layout('init','B1','library');M='model';assert(~exist('library/layout.enabled','file'));
+setenv('FASTSCOPE_INTERNAL_SMOKE_DIR','test');fastscope_layout('init','B1','smoke');setenv('FASTSCOPE_INTERNAL_SMOKE_DIR','');assert(~exist('smoke/layout.enabled','file'));
+% Recycled block handle identifies a different object; no stale state follows.
+O(1)=88;U{1}=struct('FastScopeLayout',a);fastscope_layout('init','B1','samehandle');assert(isequal(read('samehandle/layout.initial.json'),a));
+clear fastscope_layout;rmappdata(0,'FastScopeLayoutRegistry_H13');fastscope_layout('save','B1');assert(N==3);fastscope_layout('init','B1','fresh');assert(isequal(read('fresh/layout.initial.json'),a));
+disp('PASS: two independent blocks; explicit save/idempotence; latest run/UTF-8; malformed, oversized and conflict guards; smoke/libraries skipped; fresh session restore');
+end
+function write(f,s)
+id=fopen(f,'wb');fwrite(id,unicode2native(s,'UTF-8'),'uint8');fclose(id);
+end
+function s=read(f)
+id=fopen(f,'rb');s=native2unicode(fread(id,Inf,'*uint8')','UTF-8');fclose(id);
+end
